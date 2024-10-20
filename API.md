@@ -20,7 +20,7 @@
 
 设置 -> 备份/恢复 -> 导入/导出您的私人用户ID
 
-![私人用户ID](image.png)
+![私人用户ID](wiki/image.png)
 
 </details>
 
