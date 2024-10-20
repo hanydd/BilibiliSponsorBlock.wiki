@@ -18,6 +18,10 @@
 
 <summary>设置私人ID的位置</summary>
 
+设置 -> 备份/恢复 -> 导入/导出您的私人用户ID
+
+![私人用户ID](image.png)
+
 </details>
 
 <details>
