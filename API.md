@@ -20,7 +20,7 @@
 
 设置 -> 备份/恢复 -> 导入/导出您的私人用户ID
 
-![私人用户ID](wiki/image.png)
+![私人用户ID](https://github.com/user-attachments/assets/88d940a5-c480-40cd-ab85-e7d3b69ea04c)
 
 </details>
 
@@ -28,7 +28,7 @@
 
 <summary>复制公开ID的位置</summary>
 
-![image](https://github.com/user-attachments/assets/b23c6078-0056-4333-bd37-96626d541d6f)
+![公开用户ID](https://github.com/user-attachments/assets/b23c6078-0056-4333-bd37-96626d541d6f)
 
 </details>
 
