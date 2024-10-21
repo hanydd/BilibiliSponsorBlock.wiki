@@ -1,6 +1,14 @@
 # 0. 说明
 
-## 1. 通用说明
+## 1. 服务地址
+
+- 正式环境：`https://bsbsb.top/api/**`，例如`https://bsbsb.top/api/skipSegments`
+
+- 测试环境：`https://bsbsb.top/test/api/**`，例如`https://bsbsb.top/test/api/skipSegments`
+
+测试环境和正式环境功能基本相同，可能会多一些测试功能。两个环境的数据是分开的，如果需要开发测试接口请使用测试环境。
+
+## 2. 通用说明
 
 - 所有的 API 都是基于 HTTP 协议的 RESTful API。
 
@@ -8,7 +16,7 @@
 
 - 原项目文档：https://wiki.sponsor.ajay.app/w/API_Docs
 
-## 2. 用户ID：公开ID和私人ID
+## 3. 用户ID：公开ID和私人ID
 
 - 用户ID有两种，公开ID或者私人ID。私人ID类似密码，用于插件的鉴权，**不应该公开**；公开ID是私人ID的`SHA256`哈希值，可以用于公开展示，排行榜和统计数据中展示的就是公开ID。
 
@@ -33,7 +41,7 @@
 </details>
 
 
-## 3. 参数格式
+## 4. 参数格式
 
 - GET方法的参数都是以URL参数传递的，POST、DELETE方法的参数基本都是在body中传递的。所有的返回都是JSON格式。
 
