@@ -42,11 +42,29 @@
 </details>
 
 
-## 4. 参数格式
+## 4. 参数说明
 
-- GET方法的参数都是以URL参数传递的，POST、DELETE方法的参数基本都是在body中传递的。所有的返回都是JSON格式。
+### 1. 公用参数
+
+- 为了区分调用API的来源方，需要在请求头中添加`origin`和`x-ext-version`字段，分别对应来源和版本号。例如目前插件的默认参数是：
+
+```json
+{
+  "origin": "chrome-extension://eaoelafamejbnggahofapllmfhlhajdd",
+  "x-ext-version": "0.5.0"
+}
+```
+
+### 2. 格式
+
+- GET方法的参数都是以URL参数传递的，POST、DELETE方法的参数基本都是在body中传递的（部分POST接口支持URL参数，但是不建议使用）。所有的返回都是JSON格式。
 
 - 列表类型的URL参数，例如`categories`，传递的是带着括号的列表，例如`categories=["sponsor","poi_highlight"]`。
+
+
+## 5. 缓存
+
+- 为了减少服务器压力，GET接口都配置了nginx缓存，如果需要强制刷新缓存，可以在请求头中添加`x-skip-cache: 1`。一般来说，可以在做完提交操作后自动调用一次强制刷新缓存，以获取最新数据。过于频繁的强制刷新缓存可能会导致服务器压力过大，所以请谨慎使用。
 
 
 # 1. 片段
