@@ -85,6 +85,7 @@
 ```js
 {
   videoID: string,            // 视频BVID
+  cid: string,                // 视频CID，如果不提供，则返回所有CID的片段
   category: string,           // 片段类别，默认返回除了"fill"之外的所有类别，可以重复以包含多个类别
   categories: string[],       // 和category二选一
   requiredSegment: string,    // 强制返回的片段 UUID，即使未达到最小投票阈值。可以重复以包含多个片段
@@ -98,6 +99,7 @@
 ```js
 [{  // 片段对象
   segment: float[],       // 起始和结束时间（秒），例如 [0, 15.23]
+  cid: string,            // 视频CID
   UUID: string,           // 片段UUID
   category: string,       // 片段类别
   actionType: string,     // 片段动作类型
@@ -146,6 +148,7 @@
   videoID: string,    // BVID
   segments: [{        // 片段对象
     segment: float[],       // 起始和结束时间（秒），例如 [0, 15.23]
+    cid: string,            // 视频CID
     UUID: string,           // 片段UUID
     category: string,       // 片段类别
     actionType: string,     // 片段动作类型
@@ -171,12 +174,15 @@
 
 提交片段
 
+如果不提供cid，则默认获取第一P的cid
+
 **POST /api/skipSegments**
 
 **参数**
 ```js
 {
   videoID: string,       // 视频BVID
+  cid: string,           // 视频CID
   userID: string,        // 私人用户ID
   userAgent: string,     // 发起请求的客户端和版本，例如 "Chromium/1.0.0"
   videoDuration: float,  // 视频时长，用于判断视频是否经过换源
@@ -306,6 +312,7 @@
 ```js
 [{ // 片段列表
   videoID: string,       // 视频BVID
+  cid: string,           // 视频CID
   startTime: float,      // 片段开始时间
   endTime: float,        // 片段结束时间
   votes: int,            // 净点赞数
@@ -379,6 +386,7 @@
   page: int,          // 分页页码
   segments: [{        // 片段列表，最大10个
     UUID: string,
+    cid: string,
     timeSubmitted: int,
     startTime: int,
     endTime: int,
@@ -416,6 +424,7 @@
 ```js
 {
   videoID: string,  // 视频BVID
+  cid: string,      // 视频CID
 }
 ```
 
@@ -423,6 +432,7 @@
 ```js
 {
   "bvID": string,     // B站视频BVID
+  "cid": string,      // 视频CID
   "ytbID": string,    // YouTube视频ID
   "UUID": string,     // 绑定记录的UUID（不是视频中片段的UUID，是绑定记录本身的UUID）
   "votes": int,       // 绑定记录的投票数
@@ -459,6 +469,7 @@
 [  // 绑定记录列表
   {
     "bvID": string,     // B站视频BVID
+    "cid": string,      // 视频cid
     "ytbID": string,    // YouTube视频ID
     "UUID": string,     // 绑定记录的UUID（不是视频中片段的UUID，是绑定记录本身的UUID）
     "votes": int,       // 绑定记录的投票数
@@ -480,6 +491,7 @@
 
 <summary><h2>3. 提交绑定视频</h2></summary>
 
+如果不提供cid，则默认获取第一P的cid
 
 **POST /api/portVideo**
 
@@ -487,6 +499,7 @@
 ```js
 {  // 全部必填
   "bvID": string,       // B站视频BVID
+  "cid": string,        // 视频CID
   "ytbID": string,      // YouTube视频ID
   "userID": string,     // 私人用户ID
   "biliDuration": int,  // B站视频时长（单位：秒）
@@ -497,6 +510,7 @@
 ```js
 { // 刚刚创建的绑定记录
   "bvID": string,     // B站视频BVID
+  "cid": string,      // 视频CID
   "ytbID": string,    // YouTube视频ID
   "UUID": string,     // 绑定记录的UUID（不是视频中片段的UUID，是绑定记录本身的UUID）
   "votes": int,       // 绑定记录的投票数
@@ -530,7 +544,7 @@
 ```js
 {
   "UUID": string,     // 绑定记录的UUID（不是视频中片段的UUID，是绑定记录本身的UUID）
-  "bvID": string,     // B站视频BVID
+  "bvID": string,     // B站视频BVID，用于验证
   "userID": string,   // 私人用户ID
   "type": int,        // 投票类型：0 -> 点踩，1 -> 点赞，20 -> 撤销投票
 }
