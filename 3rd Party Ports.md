@@ -1,14 +1,24 @@
-一些了不起的人将 BilibiliSponsorBlock 接入了他们开发的软件中让使用不同平台的人都可以使用跳过功能。
+# 第三方移植项目
 
-这些都不是我(们)制作或审核的。请将问题/功能请求发送给对应的开发者。使用时自行评估风险。
+一些开发者将 BilibiliSponsorBlock 接入了他们的软件，让不同平台的用户也可以使用片段跳过功能。
 
-(下列按照项目英文名称排序)
+以下项目均非 BilibiliSponsorBlock 官方制作或维护。收录仅表示该项目使用了 BilibiliSponsorBlock 的公开接口，不代表我们对其代码、发布文件、安全性或其他功能进行过审核、推荐或背书。请将问题和功能请求发送给对应的项目开发者，并自行评估使用风险。
+
+下列项目按照英文名称排序。
 
 ***
+
+[BBZQ](https://github.com/HSSkyBoy/BBZQ)
+
+基于 libxposed API 102 的哔哩哔哩 Android 客户端增强模块，支持查询片段、按分类配置跳过策略和在播放器进度条中标记片段。
 
 [BiliRoamingX](https://github.com/BiliRoamingX/BiliRoamingX)
 
 基于 ReVanced 实现的B站 Android 客户端增强模块。
+
+[BiliSponsorSkip](https://github.com/makabaka11/BiliSponsorSkip)
+
+基于 LSPosed 的哔哩哔哩 Android 客户端增强模块，支持查询和跳过片段、显示分类标签与进度条标记，以及提交片段和投票。
 
 [PipePipe](https://github.com/InfinityLoop1308/PipePipe)
 
@@ -16,4 +26,4 @@
 
 ***
 
-如果你使用了 BilibiliSponsorBlock 相关接口并想添加到这个列表中，请提交一个 Issue 。
+如果你的项目使用了 BilibiliSponsorBlock 公开接口，并希望添加到这个列表中，请在 [BilibiliSponsorBlock 仓库](https://github.com/hanydd/BilibiliSponsorBlock/issues/new)提交 Issue，并附上项目地址、支持的功能和接口接入方式。
