@@ -8,6 +8,8 @@
 
 ***
 
+[23adskip](https://github.com/sis5595/adskip23)：Android 官方 B站客户端的自动跳过辅助工具，使用 BilibiliSponsorBlock 社区片段数据。无需 root、无障碍服务或修改客户端，需要开启通知使用权。支持 Android 8.0 及以上，目前处于 Beta。
+
 [BBZQ](https://github.com/HSSkyBoy/BBZQ)
 
 基于 libxposed API 102 的哔哩哔哩 Android 客户端增强模块，支持查询片段、按分类配置跳过策略和在播放器进度条中标记片段。
